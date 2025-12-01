@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../vendor/symfony/routing/Loader/schema/routing.schema.json
+
+# This file is the entry point to configure the routes of your app.
+# Methods with the #[Route] attribute are automatically imported.
+# See also https://symfony.com/doc/current/routing.html
+
+# To list all registered routes, run the following command:
+#   bin/console debug:router
+
+controllers:
+    resource: routing.controllers
+# config/routes/products.yaml
+api_products_index:
+    path: /api/products
+    controller: App\Controller\ProductApiController::index
+    methods: GET
+
+api_products_show:
+    path: /api/products/{id}
+    controller: App\Controller\ProductApiController::show
+    methods: GET
+
+api_products_create:
+    path: /api/products
+    controller: App\Controller\ProductApiController::create
+    methods: POST
